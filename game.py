@@ -81,23 +81,37 @@ class Game:
         #TODO: We want to add an Attack/Hitbox loop before the characters' loop
         #TODO: This will enable us to check for collisions and put players into hitstun
         self.take_inputs(inputs)
+
+        #Attack hitbox logic
+        trash_attacks = []
         for attack in self.active_attacks:
             attack.update()
-            attack.collide(self.characters)
-
+            if attack.obsolete:
+                trash_attacks.append(attack)
+            else:
+                attack.collide(self.characters)
+        print(self.active_attacks)
+        for attack in trash_attacks:
+            self.active_attacks.remove(attack)
+        trash_attacks = []
 
         p1, p2 = self.characters[0], self.characters[1]
         if p1.is_alive() and not p2.is_alive():
             return p1
+
         elif not p1.is_alive() and p2.is_alive():
             return p2
+
         elif not p1.is_alive() and not p2.is_alive():
             return "Tie"
 
         for character in self.characters:
             #Add check for Out Of Bounds
             character_center_x, character_center_y = character.x + character.width//2, character.y + character.height//2
-            if not(self.game_zone[0][0] <= character_center_x <= self.game_zone[1][0] and self.game_zone[0][1] <= character_center_y <= self.game_zone[1][1]):
+            if not(
+                    self.game_zone[0][0] <= character_center_x <= self.game_zone[1][0] and
+                    self.game_zone[0][1] <= character_center_y <= self.game_zone[1][1]
+            ):
                 character.lives -= 1
                 character.is_respawning = True
                 character.is_intangible = True
@@ -157,7 +171,6 @@ class Game:
                             self.active_attacks.append(character.execute("bAir"))
                         else:
                             self.active_attacks.append(character.execute("nAir"))
-
             if "heavy" in self.inputs[character.player]:
                 if not character.is_respawning:
                     # Grounded sigs

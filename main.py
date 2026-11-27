@@ -175,7 +175,7 @@ while running:
                 if event.key == pygame.K_ESCAPE:
                     overstate = "game"
 
-        game_camera.match_draw(players, platforms, screen)
+        game_camera.match_draw(players, platforms, game.active_attacks, screen)
 
         overstate = run_pause(screen, game_camera, players, platforms)
         pygame.display.flip()

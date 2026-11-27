@@ -24,7 +24,7 @@ def convert_to_attack(*params):
     except AttributeError:
         raise Exception("PARAMETERS MISSING")
 
-move_names = ["nLight", "fLight", "dLight", "grab", "throw", "nAir", "fAir", "uAir", "dAir"]
+move_names = ["nLight", "fLight", "dLight", "grab", "throw", "nAir", "fAir", "bAir", "uAir", "dAir"]
 
 moves = {
     "Rushdown": {

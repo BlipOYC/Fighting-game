@@ -8,6 +8,7 @@ rushdowns = {
     "throw": (),
     "nAir": (),
     "fAir": (),
+    "bAir": (),
     "uAir": (),
     "dAir": (),
 }
@@ -21,6 +22,7 @@ brawlers = {
     "throw": (),
     "nAir": (),
     "fAir": (),
+    "bAir": (),
     "uAir": (),
     "dAir": (),
 }
@@ -34,6 +36,7 @@ zoners = {
     "throw": (),
     "nAir": (),
     "fAir": (),
+    "bAir": (),
     "uAir": (),
     "dAir": (),
 }

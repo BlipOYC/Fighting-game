@@ -1,3 +1,5 @@
+import copy
+
 import pygame, math
 #Coordinates are top-left based
 #Inputs will be dicts in the {character: direction} format
@@ -233,7 +235,9 @@ class Character:
         #TODO: We want the character to be able to create an Attack Object onto the game which can be interacted with
         #TODO: This should also make the character inputs be disabled for the length of the attack so the character cannot move while attacking
         #TODO: Should return the Attack object in question, so the Game Class can figure out which hitboxes are active
-        attack_output = self.moveset[move_name]
+        attack_output = copy.deepcopy(self.moveset[move_name])
+        #Should allow the attacks to have their own "identities" so do not reuse the same attack instance?
+        #Inv. this
         attack_output.assign_owner(self)
         return attack_output
 
@@ -249,6 +253,9 @@ class Character:
         self.vx = hitbox.force * cosine(hitbox.direction) * multiplier
         self.vy = hitbox.force * sine(hitbox.direction) * multiplier
 
+        self.in_hitstun = True
+        self.hitstun_timer = hitbox.hitstun
+
     def is_alive(self):
         return self.lives > 0
 
@@ -259,10 +266,14 @@ class Attack:
         self.active_ticks = 0
         self.current_hitboxes = [hitbox for hitbox in self.associated_hitboxes if self.active_ticks in hitbox.active_frames]
         self.owner = owner
+        self.obsolete = False
 
     def update(self):
         self.active_ticks += 1
-        self.current_hitboxes = [hitbox for hitbox in self.associated_hitboxes if self.active_ticks in hitbox.active_frames]
+        if any(any(frames >= self.active_ticks for frames in hitbox.active_frames) for hitbox in self.associated_hitboxes):
+            self.current_hitboxes = [hitbox for hitbox in self.associated_hitboxes if self.active_ticks in hitbox.active_frames]
+        else:
+            self.obsolete = True
 
     def collide(self, characters):
         for character in characters:
