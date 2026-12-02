@@ -90,7 +90,6 @@ class Game:
                 trash_attacks.append(attack)
             else:
                 attack.collide(self.characters)
-        print(self.active_attacks)
         for attack in trash_attacks:
             self.active_attacks.remove(attack)
         trash_attacks = []
@@ -147,9 +146,7 @@ class Game:
                 if not character.is_respawning:
                     #Grounded moves
                     if character.grounded:
-                        if "up" in self.inputs[character.player]:
-                            self.active_attacks.append(character.execute("uLight"))
-                        elif "down" in self.inputs[character.player]:
+                        if "down" in self.inputs[character.player]:
                             self.active_attacks.append(character.execute("dLight"))
                         elif "right" in self.inputs[character.player]:
                             character.facing = "right"
@@ -171,6 +168,7 @@ class Game:
                             self.active_attacks.append(character.execute("bAir"))
                         else:
                             self.active_attacks.append(character.execute("nAir"))
+
             if "heavy" in self.inputs[character.player]:
                 if not character.is_respawning:
                     # Grounded sigs

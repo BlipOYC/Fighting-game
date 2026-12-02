@@ -235,11 +235,14 @@ class Character:
         #TODO: We want the character to be able to create an Attack Object onto the game which can be interacted with
         #TODO: This should also make the character inputs be disabled for the length of the attack so the character cannot move while attacking
         #TODO: Should return the Attack object in question, so the Game Class can figure out which hitboxes are active
-        attack_output = copy.deepcopy(self.moveset[move_name])
-        #Should allow the attacks to have their own "identities" so do not reuse the same attack instance?
-        #Inv. this
-        attack_output.assign_owner(self)
-        return attack_output
+        try:
+            attack_output = copy.deepcopy(self.moveset[move_name])
+            #Should allow the attacks to have their own "identities" so do not reuse the same attack instance?
+            #Inv. this
+            attack_output.assign_owner(self)
+            return attack_output
+        except KeyError:
+            pass
 
     def create_hurtboxes(self):
         return pygame.Rect([self.x, self.y, self.width, self.height])
@@ -312,6 +315,10 @@ class Hitbox:
         self.rect = None
 
     def make_rect(self, owner):
-        self.x += owner.x
-        self.y += owner.y
+        if owner.facing == "right":
+            self.x += owner.x
+            self.y += owner.y
+        else:
+            self.x -= owner.x + owner.width
+            self.y -= owner.y
         self.rect = pygame.Rect([self.x, self.y, self.width, self.height])
