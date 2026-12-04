@@ -279,6 +279,7 @@ class Attack:
             self.obsolete = True
 
     def collide(self, characters):
+        colliding_hitboxes = []
         for character in characters:
             if character == self.owner:
                 continue
@@ -288,11 +289,11 @@ class Attack:
             else:
                 hitboxes = sorted(self.current_hitboxes, key=lambda hb: -hb.priority)
                 for hitbox in hitboxes:
-                    hitbox.make_rect(self.owner)
-                    if hitbox.rect.colliderect(character.hurtboxes):
-                        character.get_hit(hitbox)
-                        return hitbox #So we can apply knockback of specific hitbox
-                return None
+                    if hitbox.collide(character):
+                        colliding_hitboxes.append(hitbox)
+
+                if colliding_hitboxes:
+                    return colliding_hitboxes  # So we can apply knockback of specific hitbox
         return None
 
     def assign_owner(self, owner):
@@ -322,3 +323,12 @@ class Hitbox:
             self.x -= owner.x + owner.width
             self.y -= owner.y
         self.rect = pygame.Rect([self.x, self.y, self.width, self.height])
+
+    def collide(self, characters, owner):
+        for character in characters:
+            if character == owner:
+                continue
+            self.make_rect(owner)
+            if self.rect.colliderect(character.hurtboxes):
+                return self
+        return None

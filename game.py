@@ -89,10 +89,14 @@ class Game:
             if attack.obsolete:
                 trash_attacks.append(attack)
             else:
-                attack.collide(self.characters)
+                colliding_hitboxes = attack.collide(self.characters)
+                #Do something w/ this
         for attack in trash_attacks:
             self.active_attacks.remove(attack)
         trash_attacks = []
+
+
+
 
         p1, p2 = self.characters[0], self.characters[1]
         if p1.is_alive() and not p2.is_alive():
