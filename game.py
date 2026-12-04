@@ -80,6 +80,7 @@ class Game:
     def update_positions(self, inputs):
         #TODO: We want to add an Attack/Hitbox loop before the characters' loop
         #TODO: This will enable us to check for collisions and put players into hitstun
+        #TODO: We need to organize the game loop into several stages for consistency
         self.take_inputs(inputs)
 
         #Attack hitbox logic

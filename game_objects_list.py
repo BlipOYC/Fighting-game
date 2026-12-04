@@ -13,16 +13,17 @@ for file in ["brawlers_moves.json", "rushdown_moves.json", "zoners_moves.json"]:
 def convert_to_attack(*params):
     try:
         associated_hitboxes = []
-        for hitbox in params:
+        for hitbox in params[:-1]:
             try:
                 associated_hitboxes.append(Hitbox(*hitbox))
             except ValueError, AttributeError, KeyError, TypeError:
                 pass
             except JSONDecodeError:
                 raise Exception("JSON format error: try rebooting the game or restoring the move list to its default state if modded")
-        return Attack(associated_hitboxes)
     except AttributeError:
         raise Exception("PARAMETERS MISSING")
+    return Attack(associated_hitboxes, params[-1])
+
 
 move_names = ["nLight", "fLight", "dLight", "grab", "throw", "nAir", "fAir", "bAir", "uAir", "dAir"]
 

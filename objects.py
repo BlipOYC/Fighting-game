@@ -263,11 +263,12 @@ class Character:
         return self.lives > 0
 
 class Attack:
-    def __init__(self, associated_hitboxes, owner=None):
+    def __init__(self, associated_hitboxes, length, owner=None):
         #TODO: Kill the Attack if it is ownerless when it comes out
         self.associated_hitboxes = associated_hitboxes
         self.active_ticks = 0
         self.current_hitboxes = [hitbox for hitbox in self.associated_hitboxes if self.active_ticks in hitbox.active_frames]
+        self.length = length
         self.owner = owner
         self.obsolete = False
 
@@ -275,7 +276,7 @@ class Attack:
         self.active_ticks += 1
         if any(any(frames >= self.active_ticks for frames in hitbox.active_frames) for hitbox in self.associated_hitboxes):
             self.current_hitboxes = [hitbox for hitbox in self.associated_hitboxes if self.active_ticks in hitbox.active_frames]
-        else:
+        if self.length >= self.active_ticks:
             self.obsolete = True
 
     def collide(self, characters):

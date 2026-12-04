@@ -1,4 +1,4 @@
-import json
+import json, objects
 rushdowns = {
     "nLight": (),
     "fLight": (),
@@ -14,7 +14,7 @@ rushdowns = {
 }
 
 brawlers = {
-    "nLight": ((20, 20, 20, 20, [4, 10], 10, 10, 0, "forward", 4, 0, False)),
+    "nLight": ((20, 20, 20, 20, [4, 10], 10, 10, 0, "forward", 4, 0, False), 15),
     "fLight": (),
     "dLight": (),
     "uLight": (),
