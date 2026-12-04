@@ -333,3 +333,14 @@ class Hitbox:
             if self.rect.colliderect(character.hurtboxes):
                 return self
         return None
+
+class Projectile(Hitbox):
+    #Moving static (unchanging) hitbox
+    def __init__(self, x, y, width, height, active_frames, damage, force, direction, facing, hitstun, movement_function, time_alive):
+        super().__init__(x, y, width, height, active_frames, damage, force, direction, facing, hitstun)
+        self.movement_function = movement_function
+        self.time_alive = time_alive
+
+    def move(self):
+        self.x, self.y = self.movement_function(self)
+
